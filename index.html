@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>履歷 — 姓名</title>
+  <style>
+    /* Reset */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial; color:#222; background:#f6f7fb; }
+
+    /* Layout */
+    .page {
+      max-width: 900px;
+      margin: 28px auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(20,30,60,0.08);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 0;
+    }
+    /* Left column (sidebar) */
+    .sidebar {
+      background: linear-gradient(180deg,#0f1724 0%, #132033 100%);
+      color: #fff;
+      padding: 28px;
+      min-height: 100%;
+    }
+    .avatar {
+      width:110px; height:110px; border-radius:14px; overflow:hidden; margin-bottom:18px;
+      border:3px solid rgba(255,255,255,0.12);
+      background:linear-gradient(135deg,#20314a,#162431);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:700; font-size:36px; letter-spacing:1px;
+    }
+    .name { font-size:20px; font-weight:700; margin-bottom:6px; }
+    .title { font-size:13px; color:rgba(255,255,255,0.85); margin-bottom:16px; }
+    .contact, .section { margin-bottom:20px; }
+    .contact-item { display:flex; gap:10px; align-items:flex-start; font-size:13px; color:rgba(255,255,255,0.95); margin-bottom:10px; }
+    .contact-item span.label { color:rgba(255,255,255,0.6); font-size:12px; display:block; min-width:60px; }
+    .skill { background: rgba(255,255,255,0.08); padding:6px 8px; border-radius:6px; font-size:13px; margin:6px 6px 6px 0; display:inline-block; }
+    .skills { display:flex; flex-wrap:wrap; }
+
+    /* Right column (main) */
+    .main { padding:28px 32px; }
+    .summary { margin-bottom:18px; font-size:15px; line-height:1.5; color:#2b2b2b; }
+    h2 { font-size:16px; margin-bottom:12px; color:#0e1720; border-left:4px solid #1976d2; padding-left:12px; }
+    .job, .edu, .project { margin-bottom:14px; }
+    .job .meta, .edu .meta { font-size:13px; color:#555; margin-bottom:6px; }
+    .job .desc, .project .desc { font-size:14px; color:#333; line-height:1.45; }
+    .bullet { margin-top:8px; padding-left:18px; list-style: disc; color:#333; }
+    .badge { display:inline-block; background:#eef6ff; color:#0b57a4; padding:4px 8px; font-size:12px; border-radius:999px; margin-right:8px; }
+
+    /* Two-column grid inside main for smaller lists */
+    .grid-2 { display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-bottom:18px; }
+    .lang-item { font-size:14px; color:#333; }
+
+    /* Footer small */
+    .footer-note { font-size:12px; color:#666; margin-top:18px; }
+
+    /* Responsive */
+    @media (max-width:800px) {
+      .page { grid-template-columns: 1fr; max-width:760px; margin:16px; }
+      .sidebar { display:flex; gap:14px; align-items:center; padding:18px; }
+      .avatar { width:86px; height:86px; }
+      .main { padding:18px; }
+      .grid-2 { grid-template-columns:1fr; }
+    }
+
+    /* Print */
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow:none; border-radius:0; }
+      .sidebar { background:#0f1724; color:#fff; -webkit-print-color-adjust:exact; }
+      h2 { border-left:4px solid #1976d2; }
+      .footer-note { display:none; }
+      a::after { content: " (" attr(href) ")"; font-size:10px; color:#000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page" role="main">
+    <!-- 左側欄位 -->
+    <aside class="sidebar" aria-label="個人資訊">
+      <div class="avatar" aria-hidden="true">
+        <!-- 若有照片可將 <img> 放入此處 -->
+        AB
+      </div>
+      <div class="name">姓名 全名</div>
+      <div class="title">職稱 / 專業領域（例如：前端工程師、產品經理）</div>
+
+      <div class="contact">
+        <div class="contact-item"><span class="label">電話</span><div>+886 9xx-xxx-xxx</div></div>
+        <div class="contact-item"><span class="label">Email</span><div>yourname@example.com</div></div>
+        <div class="contact-item"><span class="label">住址</span><div>城市，國家</div></div>
+        <div class="contact-item"><span class="label">連結</span>
+          <div>
+            <div><a href="#" style="color:#bfe1ff; text-decoration:none;">網站/作品集</a></div>
+            <div><a href="#" style="color:#bfe1ff; text-decoration:none;">GitHub / LinkedIn</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3 style="font-size:13px; color:rgba(255,255,255,0.92); margin-bottom:8px;">技能</h3>
+        <div class="skills">
+          <span class="skill">HTML/CSS</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">React</span>
+          <span class="skill">Node.js</span>
+          <span class="skill">UI/UX</span>
+          <!-- 可自由新增 -->
+        </div>
+      </div>
+
+      <div class="section">
+        <h3 style="font-size:13px; color:rgba(255,255,255,0.92); margin-bottom:8px;">工具</h3>
+        <div style="font-size:13px; color:rgba(255,255,255,0.92); line-height:1.6;">
+          Figma<br>
+          Git / GitHub<br>
+          VSCode<br>
+          Docker
+        </div>
+      </div>
+
+      <div class="section">
+        <h3 style="font-size:13px; color:rgba(255,255,255,0.92); margin-bottom:8px;">證照 / 評等</h3>
+        <div style="font-size:13px; color:rgba(255,255,255,0.92); line-height:1.6;">
+          TOEIC 900<br>
+          AWS Certified Cloud Practitioner
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右側主要內容 -->
+    <section class="main" aria-label="履歷主要內容">
+      <div class="summary">
+        <!-- 個人簡介：2-4 句話 -->
+        <p><strong>個人簡介</strong>：具備 5 年前端開發經驗，熟悉 React 生態與元件化開發流程，具備設計敏感度與後端溝通能力。熱衷於將複雜需求拆解成具可維護性的模組、並持續優化使用者體驗。</p>
+      </div>
+
+      <h2>工作經驗</h2>
+
+      <article class="job">
+        <div class="meta"><strong>公司名稱 A</strong> — 高級前端工程師 &nbsp; <span style="float:right; color:#777; font-size:13px;">2022/06 — 目前</span></div>
+        <div class="desc">
+          <div>主要負責大型單頁應用（SPA）開發與架構重構，領導 3 人小組。</div>
+          <ul class="bullet">
+            <li>使用 React + TypeScript 重構舊有代碼，將頁面載入時間縮短 35% 並提升測試覆蓋率。</li>
+            <li>設計並落地共用元件庫，搭配 Storybook 建立設計系統文件。</li>
+            <li>協助後端 API 優化，導入分頁與快取策略，降低伺服器資源使用。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="meta"><strong>公司名稱 B</strong> — 前端工程師 &nbsp; <span style="float:right; color:#777; font-size:13px;">2019/02 — 2022/05</span></div>
+        <div class="desc">
+          <div>參與電商平台前端開發，負責產品頁、購物流程與效能優化。</div>
+          <ul class="bullet">
+            <li>與設計、後端、測試合作，導入 A/B 測試流程提升轉換率 8%。</li>
+            <li>導入 ESLint / Prettier 與 CI 流程，確保程式品質與發布穩定性。</li>
+          </ul>
+        </div>
+      </article>
+
+      <h2>專案經歷</h2>
+      <article class="project">
+        <div class="meta"><strong>專案名稱：交互式產品展示平台</strong> <span class="badge">React</span> <span class="badge">GraphQL</span></div>
+        <div class="desc">
+          <div>為 B2B 客戶打造產品展示與訂單管理平台，支援多語系與權限控管。</div>
+          <ul class="bullet">
+            <li>負責核心前端模組與效能優化，導入 SSR 改善 SEO 與首屏顯示時間。</li>
+            <li>與後端協作定義 GraphQL schema，實作可重用的資料層封裝。</li>
+          </ul>
+        </div>
+      </article>
+
+      <h2>教育背景</h2>
+      <div class="edu">
+        <div class="meta"><strong>某某大學</strong> — 資訊工程 / 學士 &nbsp; <span style="float:right; color:#777; font-size:13px;">2015 — 2019</span></div>
+        <div class="desc">主修網頁與軟體開發，畢業專題為「即時資料視覺化應用」。</div>
+      </div>
+
+      <h2>其他技能 / 語言</h2>
+      <div class="grid-2">
+        <div>
+          <strong>程式語言</strong>
+          <div class="lang-item">JavaScript (ES6+)、TypeScript、HTML5、CSS3</div>
+        </div>
+        <div>
+          <strong>語言能力</strong>
+          <div class="lang-item">中文（母語）、英文（商用）</div>
+        </div>
+      </div>
+
+      <h2>興趣</h2>
+      <div style="font-size:14px; color:#333; margin-bottom:8px;">
+        攝影、開源貢獻、路跑
+      </div>
+
+      <div class="footer-note">
+        <!-- 小字說明：可移除 -->
+        最後更新：<!-- 替換為最後更新日期，例如 2025/10/15 --> 2025/10/15
+      </div>
+    </section>
+  </div>
+</body>
+</html>
